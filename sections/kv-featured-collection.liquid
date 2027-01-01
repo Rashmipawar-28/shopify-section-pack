@@ -1,0 +1,83 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+  if collection == blank or collection.products_count == 0
+    assign collection = collections.all
+  endif
+-%}
+<section class="kv-featured kv-container" id="kv-featured-{{ section.id }}">
+  <div class="kv-featured__header">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kv-featured__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if collection != blank and section.settings.show_view_all -%}
+      <a class="kv-link" href="{{ collection.url }}">View all</a>
+    {%- endif -%}
+  </div>
+
+  <ul class="kv-grid" style="--kv-columns: {{ section.settings.columns }};" role="list">
+    {%- if collection != blank and collection.products_count > 0 -%}
+      {%- for product in collection.products limit: limit -%}
+        <li class="kv-card">
+          <a href="{{ product.url }}" class="kv-card__link">
+            <div class="kv-card__media">
+              {%- if product.featured_media -%}
+                {%- assign card_alt = product.featured_media.alt | default: product.title -%}
+                {{
+                  product.featured_media
+                  | image_url: width: 800
+                  | image_tag:
+                    widths: '300, 450, 600, 800',
+                    sizes: '(min-width: 990px) calc(100vw / 4), (min-width: 750px) calc(100vw / 3), 50vw',
+                    loading: 'lazy',
+                    alt: card_alt
+                }}
+              {%- else -%}
+                <span class="kv-card__noimage">{{ product.title | escape }}</span>
+              {%- endif -%}
+              {%- if product.compare_at_price > product.price -%}
+                <span class="kv-badge">Sale</span>
+              {%- endif -%}
+            </div>
+            <h3 class="kv-card__title">{{ product.title | escape }}</h3>
+            <p class="kv-card__price">
+              {%- if product.price_varies -%}From {% endif -%}
+              {{ product.price | money }}
+              {%- if product.compare_at_price > product.price -%}
+                <s class="kv-card__compare">{{ product.compare_at_price | money }}</s>
+              {%- endif -%}
+            </p>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- elsif request.design_mode -%}
+      {%- for i in (1..limit) -%}
+        {%- assign placeholder_index = forloop.index0 | modulo: 6 | plus: 1 -%}
+        {%- assign placeholder_name = 'product-' | append: placeholder_index -%}
+        <li class="kv-card">
+          <div class="kv-card__media">{{ placeholder_name | placeholder_svg_tag: 'kv-placeholder' }}</div>
+          <h3 class="kv-card__title">Product name</h3>
+          <p class="kv-card__price">{{ 1999 | money }}</p>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+
+{{ 'kv-sections.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "KV featured collection",
+  "tag": "div",
+  "class": "kv-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Bestsellers" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' link", "default": true }
+  ],
+  "presets": [{ "name": "KV featured collection" }]
+}
+{% endschema %}

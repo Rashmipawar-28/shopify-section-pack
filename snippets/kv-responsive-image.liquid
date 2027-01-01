@@ -1,0 +1,26 @@
+{%- comment -%}
+  Usage:
+  {% render 'kv-responsive-image', image: product.featured_media, sizes: '50vw', eager: false, class: 'my-class' %}
+{%- endcomment -%}
+{%- liquid
+  assign sizes_value = sizes | default: '100vw'
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      widths: '320, 480, 640, 800, 1000, 1200, 1600',
+      sizes: sizes_value,
+      loading: loading,
+      fetchpriority: priority,
+      class: class,
+      alt: image.alt
+  }}
+{%- endif -%}

@@ -1,0 +1,47 @@
+<section class="kv-testimonials kv-container" id="kv-testimonials-{{ section.id }}">
+  {%- if section.settings.heading != blank -%}
+    <h2 class="kv-testimonials__heading">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+  <div class="kv-testimonials__track" role="list">
+    {%- for block in section.blocks -%}
+      <figure class="kv-quote" role="listitem" {{ block.shopify_attributes }}>
+        {%- if block.settings.rating > 0 -%}
+          <p class="kv-quote__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..block.settings.rating) -%}★{%- endfor -%}
+          </p>
+        {%- endif -%}
+        <blockquote class="kv-quote__text">{{ block.settings.quote }}</blockquote>
+        {%- if block.settings.author != blank -%}
+          <figcaption class="kv-quote__author">{{ block.settings.author | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+
+{{ 'kv-sections.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "KV testimonials",
+  "tag": "div",
+  "class": "kv-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What customers say" }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        { "type": "richtext", "id": "quote", "label": "Quote", "default": "<p>Paste a real customer review here.</p>" },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Customer name" },
+        { "type": "range", "id": "rating", "label": "Star rating (0 hides it)", "min": 0, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "KV testimonials", "blocks": [{ "type": "quote" }, { "type": "quote" }, { "type": "quote" }] }
+  ]
+}
+{% endschema %}

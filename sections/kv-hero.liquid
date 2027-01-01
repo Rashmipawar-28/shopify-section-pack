@@ -1,0 +1,66 @@
+{%- liquid
+  assign overlay = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+<section class="kv-hero kv-hero--{{ section.settings.text_align }}" id="kv-hero-{{ section.id }}" style="--kv-overlay: {{ overlay }}; --kv-hero-height: {{ section.settings.min_height }}vh;">
+  <div class="kv-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '600, 900, 1200, 1600, 2000, 2400',
+          sizes: '100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          class: 'kv-hero__image',
+          alt: section.settings.image.alt
+      }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'kv-hero__image kv-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="kv-hero__content kv-container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="kv-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1 class="kv-hero__heading">{{ section.settings.heading | escape }}</h1>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kv-hero__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="kv-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{{ 'kv-sections.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "KV hero banner",
+  "tag": "div",
+  "class": "kv-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "eyebrow", "label": "Small text above heading", "default": "Hand-poured in small batches" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Candles that smell like home" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Soy wax, cotton wicks and scents inspired by the monsoon.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "text_align", "label": "Text alignment", "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "range", "id": "min_height", "label": "Minimum height", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 70 }
+  ],
+  "presets": [{ "name": "KV hero banner" }]
+}
+{% endschema %}

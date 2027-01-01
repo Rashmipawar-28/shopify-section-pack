@@ -1,0 +1,52 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+{%- if product != blank -%}
+<kv-sticky-atc class="kv-sticky" id="kv-sticky-{{ section.id }}" data-watch="{{ section.settings.watch_selector | escape }}" hidden>
+  <div class="kv-sticky__inner kv-container">
+    <div class="kv-sticky__info">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', class: 'kv-sticky__thumb', alt: product.title }}
+      {%- endif -%}
+      <div>
+        <p class="kv-sticky__title">{{ product.title | escape }}</p>
+        <p class="kv-sticky__price" data-price>{{ current_variant.price | money }}</p>
+      </div>
+    </div>
+    <form class="kv-sticky__form" data-form>
+      {%- unless product.has_only_default_variant -%}
+        <label class="visually-hidden" for="kv-sticky-variant-{{ section.id }}">Choose an option</label>
+        <select id="kv-sticky-variant-{{ section.id }}" name="id" class="kv-sticky__select" data-variant>
+          {%- for variant in product.variants -%}
+            <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+              {{ variant.title | escape }}{% unless variant.available %} (sold out){% endunless %}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant>
+      {%- endunless -%}
+      <button type="submit" class="kv-button" data-submit {% unless current_variant.available %}disabled{% endunless %}>
+        {%- if current_variant.available -%}{{ section.settings.button_label | escape }}{%- else -%}Sold out{%- endif -%}
+      </button>
+    </form>
+    <p class="kv-sticky__status" role="status" aria-live="polite" data-status></p>
+  </div>
+</kv-sticky-atc>
+{%- endif -%}
+
+{{ 'kv-sections.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kv-sticky-atc.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "KV sticky add to cart",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
+    { "type": "text", "id": "watch_selector", "label": "Show bar when this element scrolls away", "default": "product-form", "info": "CSS selector for the main add to cart form. Dawn uses product-form. If nothing matches, the bar shows after the visitor scrolls down." }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [{ "name": "KV sticky add to cart" }]
+}
+{% endschema %}

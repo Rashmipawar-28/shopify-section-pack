@@ -1,0 +1,77 @@
+:root {
+  --kv-ink: #2b2420;
+  --kv-cream: #f7f1e8;
+  --kv-accent: #b5542c;
+  --kv-radius: 10px;
+}
+
+.kv-section { margin: 4rem 0; }
+.kv-container { width: min(1200px, 100% - 3rem); margin-inline: auto; }
+.kv-placeholder { width: 100%; height: 100%; background: #e9e1d5; }
+
+.kv-button {
+  display: inline-block; padding: 0.9rem 1.6rem; border: 0; border-radius: 999px;
+  background: var(--kv-accent); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.kv-button:hover { filter: brightness(0.92); }
+.kv-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.kv-link { color: var(--kv-accent); font-weight: 600; }
+
+.kv-hero { position: relative; min-height: var(--kv-hero-height, 70vh); display: flex; align-items: center; color: #fff; overflow: hidden; }
+.kv-hero__media, .kv-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kv-hero__media::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, var(--kv-overlay, 0.35)); }
+.kv-hero__content { position: relative; z-index: 1; max-width: 40rem; padding: 3rem 1.5rem; }
+.kv-hero--center { justify-content: center; text-align: center; }
+.kv-hero--center .kv-hero__content { margin: 0 auto; }
+.kv-hero__eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; }
+.kv-hero__heading { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; margin: 0.5rem 0 1rem; }
+
+.kv-featured__header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+.kv-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 750px) { .kv-grid { grid-template-columns: repeat(var(--kv-columns, 4), 1fr); } }
+.kv-card__link { color: inherit; text-decoration: none; }
+.kv-card__media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--kv-radius); overflow: hidden; background: var(--kv-cream); }
+.kv-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.kv-card__link:hover img { transform: scale(1.04); }
+.kv-badge { position: absolute; top: 0.75rem; left: 0.75rem; background: var(--kv-ink); color: #fff; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; }
+.kv-card__title { font-size: 1rem; margin: 0.75rem 0 0.25rem; }
+.kv-card__compare { opacity: 0.6; margin-left: 0.4rem; }
+
+.kv-faq { max-width: 50rem; }
+.kv-faq__item { border-bottom: 1px solid #ddd3c4; }
+.kv-faq__question { cursor: pointer; padding: 1.1rem 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+.kv-faq__question::-webkit-details-marker { display: none; }
+.kv-faq__question::after { content: '+'; font-size: 1.3rem; transition: transform 0.2s; }
+.kv-faq__item[open] .kv-faq__question::after { transform: rotate(45deg); }
+.kv-faq__answer { padding-bottom: 1.1rem; }
+
+.kv-testimonials__track { display: grid; gap: 1.5rem; grid-auto-flow: column; grid-auto-columns: minmax(16rem, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
+.kv-quote { margin: 0; padding: 1.5rem; background: var(--kv-cream); border-radius: var(--kv-radius); scroll-snap-align: start; }
+.kv-quote__stars { color: var(--kv-accent); letter-spacing: 0.1em; margin: 0 0 0.5rem; }
+.kv-quote__text { margin: 0; font-style: italic; }
+.kv-quote__author { margin-top: 1rem; font-weight: 600; }
+
+.kv-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08); }
+.kv-sticky[hidden] { display: none; }
+.kv-sticky__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.5rem; flex-wrap: wrap; }
+.kv-sticky__info { display: flex; align-items: center; gap: 0.75rem; }
+.kv-sticky__thumb { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.kv-sticky__title, .kv-sticky__price { margin: 0; }
+.kv-sticky__form { display: flex; gap: 0.5rem; }
+.kv-sticky__select { padding: 0.7rem; border-radius: 8px; }
+.kv-sticky__status { width: 100%; margin: 0; font-size: 0.85rem; }
+@media (max-width: 749px) { .kv-sticky__info { display: none; } .kv-sticky__form { width: 100%; } .kv-sticky__form .kv-button { flex: 1; } }
+
+@media (prefers-reduced-motion: reduce) { .kv-card__media img, .kv-faq__question::after { transition: none; } }
+
+.kv-card__noimage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  padding: 1rem;
+  background: #f1ebe3;
+  color: #6b5446;
+  font-size: 1.4rem;
+  text-align: center;
+}
